@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STA1 Visual Exam Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* layout: sticky section index, one chapter per assignment, charts in a fluid two-column grid */
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --ink:#152033; --muted:#5b6678; --line:#dde2ea; --axis:#b9c1ce;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --wash:#eaf2fd; --bad:#b42f30; --good:#006c10;
+  --display:"Archivo",system-ui,sans-serif; --body:"Source Sans 3",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--body)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header{padding:34px 0 18px}
+h1{font:800 clamp(30px,5vw,46px)/1.05 var(--display);margin:0 0 10px;text-wrap:balance}
+h2{font:800 27px/1.15 var(--display);margin:0 0 6px;text-wrap:balance}
+h3{font:600 17px/1.25 var(--display);margin:0 0 8px}
+p{margin:0 0 10px;max-width:68ch}
+.muted{color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.facts li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 12px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{white-space:nowrap;color:var(--ink);text-decoration:none;padding:5px 11px;border-radius:5px;font-weight:600;font-size:15px}
+nav a:hover{background:var(--wash)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+section{padding:38px 0 4px;scroll-margin-top:46px}
+.tag{font-weight:700;color:var(--s1);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:14px;margin-top:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.wide{grid-column:1/-1}
+.take{border-left:3px solid var(--s1);padding-left:10px;margin:8px 0 0;font-size:16px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font:12px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--muted)}
+svg text.k{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-width:3px}
+svg [data-tip] text.k{stroke:none}
+.formula{font:600 16px/1.7 ui-monospace,Consolas,monospace;background:var(--wash);border-radius:6px;padding:9px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin-top:14px;counter-reset:p}
+.phase{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--s1);border-radius:8px;padding:12px}
+.phase h3{margin-bottom:6px}
+.phase a{display:block;color:var(--ink);text-decoration:none;padding:3px 0;font-size:15px}
+.phase a:hover{color:var(--s1)}
+.phase b{color:var(--s1)}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.branch{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px}
+.branch ul{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--axis)}
+.branch li{position:relative;padding:7px 0}
+.branch li::before{content:"";position:absolute;left:-14px;top:19px;width:10px;height:2px;background:var(--axis)}
+.branch li span{display:block;color:var(--muted);font-size:15px}
+.branch li strong{display:inline-block;background:var(--wash);border-radius:5px;padding:2px 9px;margin-top:2px}
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--s1)}
+button{font:600 15px var(--body);background:var(--s1);color:#fff;border:0;border-radius:6px;padding:7px 14px;cursor:pointer}
+output{font-variant-numeric:tabular-nums;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--muted);margin:2px 0 8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:8px;padding:0;margin:14px 0 0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:15px}
+.steps li::before{content:counter(s);display:block;font:800 22px var(--display);color:var(--s1)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:9px 13px;margin:7px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 2px}
+.bad{color:var(--bad)} .good{color:var(--good)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:5px 9px;border-radius:5px;font-size:13px;display:none;z-index:9;max-width:240px}
+footer{padding:34px 0 48px;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>STA1 Visual Exam Guide</h1>
+  <p>The whole course in pictures, organised the way the oral exam will reach it: by assignment. Hover or tap a mark to read its value.</p>
+  <ul class="facts">
+    <li><b>20 min</b> oral, no aids</li>
+    <li><b>7-point scale</b>, one overall grade</li>
+    <li>Starts from <b>1 of 6 assignments</b>, then the project</li>
+    <li>Project due <b>31 Dec 2026</b></li>
+  </ul>
+</header>
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#map">Course map</a><a href="#method">Which method</a><a href="#a1">A1 Describe</a><a href="#a2">A2 Models</a><a href="#a3">A3 Estimate</a><a href="#a4">A4 Test</a><a href="#a5">A5 ANOVA, regression</a><a href="#a6">A6 Categories</a><a href="#project">Project</a><a href="#quiz">Quiz yourself</a>
+</div></nav>
+<main class="wrap">
+
+<section id="map">
+  <h2>One story in five moves</h2>
+  <p>Each move depends on the one before it. If sampling distributions are shaky, every interval and test after them will be too.</p>
+  <div class="map">
+    <div class="phase"><h3>Describe</h3><a href="#a1"><b>S1</b> Descriptive statistics</a><a href="#a1"><b>S2</b> Probability and Bayes</a></div>
+    <div class="phase"><h3>Model</h3><a href="#a2"><b>S3</b> Discrete distributions</a><a href="#a2"><b>S4</b> Continuous distributions</a></div>
+    <div class="phase"><h3>Estimate</h3><a href="#a3"><b>S5</b> Sampling and CLT</a><a href="#a3"><b>S6</b> Confidence intervals</a></div>
+    <div class="phase"><h3>Test</h3><a href="#a4"><b>S7</b> One sample</a><a href="#a4"><b>S8</b> Two groups</a></div>
+    <div class="phase"><h3>Compare and relate</h3><a href="#a5"><b>S9</b> ANOVA</a><a href="#a5"><b>S10</b> Regression</a><a href="#a6"><b>S11</b> Chi-square</a><a href="#project"><b>S12</b> Integration</a></div>
+  </div>
+</section>
+
+<section id="method">
+  <h2>Which method?</h2>
+  <p>Ask three things in order: what is measured, how many groups, and how the data were collected.</p>
+  <div class="pick">
+    <div class="branch"><h3>The response is a number, compared across groups</h3><ul>
+      <li><span>1 group against a target</span><strong>One-sample t</strong></li>
+      <li><span>2 groups, different units</span><strong>Welch t</strong></li>
+      <li><span>2 measurements on the same units</span><strong>Paired t</strong></li>
+      <li><span>3 or more independent groups</span><strong>One-way ANOVA, then Tukey</strong></li>
+    </ul></div>
+    <div class="branch"><h3>The response is a category (count it)</h3><ul>
+      <li><span>1 yes/no proportion against a target</span><strong>Exact binomial or z</strong></li>
+      <li><span>2 independent proportions</span><strong>Two-proportion z</strong></li>
+      <li><span>1 variable against stated probabilities</span><strong>Chi-square goodness of fit</strong></li>
+      <li><span>A two-way table</span><strong>Independence or homogeneity</strong></li>
+      <li><span>A 2×2 table with small expected counts</span><strong>Fisher's exact</strong></li>
+    </ul></div>
+    <div class="branch"><h3>Both variables are numbers</h3><ul>
+      <li><span>Describe the pattern first</span><strong>Scatterplot</strong></li>
+      <li><span>Linear mean of y as x changes</span><strong>Simple linear regression</strong></li>
+      <li><span>Mean of y at a chosen x</span><strong>Confidence interval</strong></li>
+      <li><span>One new observation at that x</span><strong>Prediction interval</strong></li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="a1">
+  <div class="tag">Assignment 1 · Sessions 1–2</div>
+  <h2>Describe data, then reason about events</h2>
+  <div class="grid">
+    <div class="panel wide"><h3>Thickness of 180 plates (µm), target 250</h3><div id="hist"></div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Line A</span><span><i style="background:var(--s2)"></i>Line B</span></div>
+      <div id="box"></div>
+      <p class="take">Box = Q1 to Q3 (middle 50%), line = median, whiskers = last observations inside Q1 − 1.5·IQR and Q3 + 1.5·IQR, dots = potential outliers. Investigate them; do not delete them automatically.</p>
+    </div>
+    <div class="panel"><h3>Bayes with natural frequencies</h3><div id="bayes"></div>
+      <p class="take">A disease affects 1 in 10,000. Even with a good test, only about <b>0.49%</b> of positives are sick, because healthy people vastly outnumber sick ones.</p></div>
+    <div class="panel"><h3>Exclusive is not independent</h3><div id="venn"></div>
+      <div class="formula">P(A|B) = P(A∩B) / P(B)<br>P(A) = P(A|B)P(B) + P(A|Bᶜ)P(Bᶜ)<br>P(B|A) = P(A|B)P(B) / P(A)</div></div>
+  </div>
+</section>
+
+<section id="a2">
+  <div class="tag">Assignment 2 · Sessions 3–4</div>
+  <h2>Probability models</h2>
+  <p>Counts get bars (probability is height). Measurements get curves (probability is area, so P(X = x) = 0).</p>
+  <div class="grid">
+    <div class="panel"><h3>Binomial(50, 0.04): lost packets in 50</h3><div id="binom"></div><p class="take">Needs fixed n, two outcomes, constant p, independence. Mean np = 2, variance np(1−p) = 1.92. P(X ≥ 5) is <code>sf(4)</code>.</p></div>
+    <div class="panel"><h3>Poisson(2): calls in 30 min at 4 per hour</h3><div id="pois"></div><p class="take">Events per interval at a stable rate. Mean = variance = λ. Rescale λ when the interval changes. P(no calls) = e⁻² = 0.135.</p></div>
+    <div class="panel"><h3>Normal: response time N(110, 15²) ms</h3><div id="normal"></div><p class="take">z = (x − μ)/σ = (140 − 110)/15 = 2, so P(X &gt; 140) = 0.023. About 68%, 95% and 99.7% lie within 1, 2 and 3 σ. SciPy takes σ as <code>scale</code>.</p></div>
+    <div class="panel"><h3>Exponential, rate 0.2 per hour</h3><div id="expo"></div><p class="take">Waiting time: mean 1/λ = 5 h, median ln 2/λ = 3.47 h, P(T &gt; 8) = 0.202. Memoryless: having waited 3 h changes nothing. SciPy <code>scale=1/rate</code>.</p></div>
+    <div class="panel"><h3>Uniform(0, 12): wait for the next poll</h3><div id="unif"></div><p class="take">Constant density 1/12. P(D ≤ 3) = 0.25, mean 6 s. SciPy <code>loc=0, scale=12</code> (the width).</p></div>
+    <div class="panel"><h3>Reading a QQ-plot</h3><div id="qq"></div><p class="take">Points near the line support the model. A bend means skew. It is a diagnostic, never a proof.</p></div>
+  </div>
+</section>
+
+<section id="a3">
+  <div class="tag">Assignment 3 · Sessions 5–6</div>
+  <h2>How much would the answer change with another sample?</h2>
+  <div class="grid">
+    <div class="panel wide"><h3>Central limit theorem: 20,000 sample means from a skewed population (exponential, mean 60 min)</h3>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Simulated sample means</span><span><i style="background:var(--s2)"></i>Normal curve N(60, 60²/n)</span></div>
+      <div class="grid" id="clt" style="margin-top:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))"></div>
+      <div class="formula">E[X̄] = μ &nbsp;&nbsp; SE(X̄) = σ/√n &nbsp;&nbsp; 4× the data gives half the SE</div>
+      <p class="take">The CLT is about the <b>mean</b>. It does not make individual values normal, and it cannot repair dependence or a biased sample.</p></div>
+    <div class="panel wide"><h3>What "95% confidence" means: 40 samples of n = 25, true mean 50</h3>
+      <div class="ctrl"><button id="redraw" type="button">Draw 40 new samples</button><span><output id="cov"></output></span></div>
+      <div id="ci"></div>
+      <p class="take">The true mean is fixed; the intervals move. In the long run 95% of them cover it. Never say "95% probability that μ is in this interval".</p></div>
+    <div class="panel wide"><h3>Which interval</h3><div class="scroll"><table>
+      <tr><th>Parameter</th><th>Interval</th><th>Sample size for margin E</th></tr>
+      <tr><td>Mean, σ known</td><td>x̄ ± z·σ/√n</td><td>n = (zσ/E)²</td></tr>
+      <tr><td>Mean, σ unknown (usual case)</td><td>x̄ ± t(n−1)·s/√n</td><td>use s as planning value, round up</td></tr>
+      <tr><td>Proportion</td><td>Wilson (Wald is poor near 0 or 1 and for small n)</td><td>n = z²p(1−p)/E², p = 0.5 is safest</td></tr>
+    </table></div></div>
+  </div>
+</section>
+
+<section id="a4">
+  <div class="tag">Assignment 4 · Sessions 7–8</div>
+  <h2>Hypothesis tests</h2>
+  <ol class="steps"><li>State H0 and H1</li><li>Fix α before looking</li><li>Compute (estimate − null) / SE</li><li>p-value: reject or fail to reject</li><li>Conclude in context, with size and interval</li></ol>
+  <div class="grid">
+    <div class="panel"><h3>The p-value is a tail area</h3>
+      <div class="ctrl"><label for="z">Observed |z|</label><input id="z" type="range" min="0" max="4" step="0.01" value="2"><output id="pout"></output></div>
+      <div id="pval"></div>
+      <p class="take">Assuming H0 and the model, the chance of a result at least this extreme. It is <b>not</b> P(H0 is true).</p></div>
+    <div class="panel"><h3>Errors and power (two-sided, α = 0.05)</h3>
+      <div class="ctrl"><label for="d">True effect in SEs</label><input id="d" type="range" min="0" max="4" step="0.05" value="2.8"><output id="powout"></output></div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>If H0 is true</span><span><i style="background:var(--s2)"></i>If the effect is real</span></div>
+      <div id="power"></div>
+      <p class="take">α = false alarm. β = missed effect. Power = 1 − β rises with a bigger effect, more data, a larger α or less noise.</p></div>
+    <div class="panel wide"><h3>Design first: 12 heat pumps, each run with both algorithms (kWh)</h3><div id="paired"></div>
+      <p class="take">Same unit twice means <b>paired</b>: analyse D = current − proposed. Mean 1.42, 95% CI [1.03, 1.80], one-sided p = 0.018 against a 1.0 kWh requirement. Treating the columns as independent would use the wrong uncertainty.</p></div>
+    <div class="panel wide"><div class="scroll"><table>
+      <tr><th>Design</th><th>Method</th><th>Standard error</th></tr>
+      <tr><td>Two independent means</td><td>Welch t (default, no variance pre-test)</td><td>√(s₁²/n₁ + s₂²/n₂)</td></tr>
+      <tr><td>Paired</td><td>One-sample t on differences, df = pairs − 1</td><td>s_D/√n</td></tr>
+      <tr><td>Two proportions, test</td><td>z with pooled p̂</td><td>√(p̂(1−p̂)(1/n₁ + 1/n₂))</td></tr>
+      <tr><td>Two proportions, interval</td><td>Separate variances</td><td>√(p̂₁(1−p̂₁)/n₁ + p̂₂(1−p̂₂)/n₂)</td></tr>
+    </table></div></div>
+  </div>
+</section>
+
+<section id="a5">
+  <div class="tag">Assignment 5 · Sessions 9–10</div>
+  <h2>ANOVA and regression: signal against noise, then residuals</h2>
+  <div class="grid">
+    <div class="panel"><h3>Resin impurity from 3 suppliers (mg/kg)</h3><div id="anova"></div>
+      <div class="scroll"><table><tr><th>Source</th><th>SS</th><th>df</th><th>MS</th><th>F</th></tr>
+      <tr><td>Between</td><td>28.67</td><td>2</td><td>14.33</td><td>14.33</td></tr><tr><td>Within</td><td>9.00</td><td>9</td><td>1.00</td><td></td></tr><tr><td>Total</td><td>37.67</td><td>11</td><td></td><td></td></tr></table></div>
+      <p class="take">p = 0.0016, η² = 0.76. F says some mean differs; Tukey says B differs from A and C. A and C are not distinguished (which is not "equal").</p></div>
+    <div class="panel"><h3>Tukey 95% simultaneous intervals</h3><div id="tukey"></div>
+      <p class="take">An interval that crosses 0 does not distinguish the pair. Check independence (design), normal residuals (QQ) and equal spread. Clearly unequal spread: Welch ANOVA, followed by Games–Howell.</p></div>
+    <div class="panel wide"><h3>Server energy against CPU load, 40 runs</h3>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Runs and fitted line</span><span><i style="background:var(--s3)"></i>95% CI for the mean</span><span><i style="background:var(--s2)"></i>95% prediction interval</span></div>
+      <div id="reg"></div><p class="take" id="regtake"></p></div>
+    <div class="panel wide"><h3>Residuals against fitted values: what to look for</h3>
+      <div class="grid" id="resid" style="margin-top:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))"></div>
+      <p class="take">Outlier = large residual. High leverage = extreme x. Influential = removing it changes the line (Cook's distance). Outside the observed x range is extrapolation.</p></div>
+  </div>
+</section>
+
+<section id="a6">
+  <div class="tag">Assignment 6 · Session 11</div>
+  <h2>Counts and chi-square</h2>
+  <div class="formula">χ² = Σ (O − E)² / E &nbsp;&nbsp; always on counts, never percentages &nbsp;&nbsp; every E ≥ 5</div>
+  <div class="grid">
+    <div class="panel"><h3>Goodness of fit: 400 defects against the historical mix</h3>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Observed</span><span><i style="background:var(--s2)"></i>Expected</span></div>
+      <div id="gof"></div><p class="take">χ² = 11.46, df = 3, p = 0.0095. Alignment is higher and contamination lower than expected. The test does not say why.</p></div>
+    <div class="panel"><h3>Adjusted residuals: 3 production lines</h3>
+      <div class="legend"><span><i style="background:#dc3c3d"></i>More than expected</span><span><i style="background:#257de0"></i>Fewer than expected</span></div>
+      <div id="heat"></div><p class="take">χ² = 30.90, df = 6, p &lt; 0.001, Cramér's V = 0.21. |value| above about 2 stands out. Residuals locate the difference; they are not new tests.</p></div>
+    <div class="panel wide"><div class="scroll"><table>
+      <tr><th>Question</th><th>How data were collected</th><th>df</th></tr>
+      <tr><td>Goodness of fit</td><td>One sample, one variable, probabilities given</td><td>k − 1 (minus m if m parameters were estimated)</td></tr>
+      <tr><td>Independence</td><td><b>One</b> sample, two variables recorded on each unit</td><td>(r − 1)(c − 1)</td></tr>
+      <tr><td>Homogeneity</td><td><b>Separate</b> samples from each group</td><td>(r − 1)(c − 1)</td></tr>
+      <tr><td>Small expected counts</td><td>Pool only if meaningful, Monte Carlo, or Fisher for 2×2</td><td></td></tr>
+    </table></div></div>
+  </div>
+</section>
+
+<section id="project">
+  <div class="tag">Project · Session 12</div>
+  <h2>The seven-step report</h2>
+  <p>At least three methods from three different sessions, all serving one engineering decision.</p>
+  <ol class="steps"><li>Objective, population, unit, question</li><li>Sampling, assignment, pairing</li><li>Sizes, missing values, descriptives, plots</li><li>Method, why, assumptions</li><li>Estimate, interval, statistic, df, p</li><li>Size and practical meaning</li><li>Recommendation and specific limitations</li></ol>
+</section>
+
+<section id="quiz">
+  <h2>Quiz yourself out loud</h2>
+  <p>Answer before opening. Aim for two or three clear sentences.</p>
+  <div class="grid">
+    <div><h3>A1 and A2</h3>
+      <details><summary>Why does sample variance divide by n − 1?</summary><p>The mean is estimated from the same data, which makes the deviations slightly too small. Dividing by n − 1 corrects for that.</p></details>
+      <details><summary>P(A|M) is 0.97. Is P(M|A) also high?</summary><p>Not necessarily. It also depends on the base rate P(M) and the false-alarm rate.</p></details>
+      <details><summary>When does a binomial model fail?</summary><p>When p changes between trials, trials depend on each other, or n is not fixed.</p></details>
+    </div>
+    <div><h3>A3 and A4</h3>
+      <details><summary>Standard deviation or standard error?</summary><p>SD is the spread of individual observations. SE is the spread of an estimate over repeated samples.</p></details>
+      <details><summary>p = 0.30. What do you conclude?</summary><p>Fail to reject H0. The data do not establish a difference. Check the interval: it may still allow an important effect.</p></details>
+      <details><summary>Why Welch and not pooled t?</summary><p>Welch does not assume equal variances, and no preliminary variance test is needed.</p></details>
+    </div>
+    <div><h3>A5 and A6</h3>
+      <details><summary>Why not run all pairwise t-tests?</summary><p>The chance of at least one false rejection grows with the number of comparisons.</p></details>
+      <details><summary>Why is a prediction interval wider than a confidence interval?</summary><p>It includes the scatter of one new observation around the mean, not only uncertainty about the line.</p></details>
+      <details><summary>Independence or homogeneity: the numbers match, so what differs?</summary><p>The design. One sample classified twice gives independence; separate samples per group give homogeneity.</p></details>
+    </div>
+  </div>
+  <div class="panel scroll" style="margin-top:16px"><table>
+    <tr><th>Don't say</th><th>Say</th></tr>
+    <tr><td class="bad">"We accept H0."</td><td class="good">"We fail to reject H0."</td></tr>
+    <tr><td class="bad">"It's significant, so it matters."</td><td class="good">"It's significant; compared with the threshold, the size is…"</td></tr>
+    <tr><td class="bad">"n is large, so the data are normal."</td><td class="good">"n is large, so the sample mean is approximately normal."</td></tr>
+    <tr><td class="bad">"x causes y because R² is high."</td><td class="good">"They are associated; causation depends on the design."</td></tr>
+  </table></div>
+</section>
+</main>
+<footer class="wrap">Built from the Lecture 1 slides, session notes 2–11, textbook Chapter 12 and the assignment briefs. Examples are course examples; the QQ, residual, CLT and coverage pictures are simulated in this page.</footer>
+<div id="tip" role="status"></div>
+<script>
+const PLATES={"A": [246.669, 251.01, 242.035, 255.862, 252.681, 248.773, 248.69, 251.276, 248.876, 249.051, 253.024, 252.162, 249.731, 249.641, 250.676, 247.421, 248.304, 252.303, 249.452, 244.227, 247.995, 252.758, 249.024, 249.375, 252.696, 257.663, 247.005, 255.662, 244.834, 250.735, 245.088, 255.676, 253.502, 254.778, 246.281, 252.875, 247.82, 248.079, 252.127, 253.682, 250.859, 247.362, 246.532, 256.066, 252.495, 253.023, 259.171, 246.573, 260.75, 263.234, 256.797, 253.474, 247.212, 254.177, 248.141, 249.909, 248.78, 251.192, 255.41, 247.667, 245.861, 245.788, 245.933, 243.989, 246.166, 255.432, 247.508, 251.08, 244.889, 250.713, 242.689, 247.065, 259.469, 247.552, 254.704, 251.911, 249.357, 247.261, 255.405, 249.255, 256.415, 246.98, 250.241, 251.955, 251.567, 244.818, 247.211, 249.177, 246.414, 252.845], "B": [252.47, 241.78, 242.418, 244.617, 250.492, 258.539, 248.394, 251.053, 245.535, 245.603, 241.78, 249.881, 253.978, 248.502, 255.865, 250.831, 249.847, 252.172, 252.047, 254.821, 246.632, 240.39, 250.482, 247.431, 249.886, 256.99, 245.368, 253.212, 253.973, 251.935, 254.698, 248.075, 247.138, 254.364, 253.025, 255.84, 250.892, 256.819, 248.815, 245.547, 241.444, 245.374, 253.438, 243.847, 248.1, 258.848, 253.557, 257.522, 245.835, 239.668, 256.369, 244.049, 250.382, 250.912, 246.015, 256.521, 256.507, 252.316, 249.876, 250.804, 245.397, 248.996, 249.559, 246.421, 253.567, 247.509, 251.596, 244.038, 255.587, 256.619, 256.109, 265.756, 257.447, 249.544, 264.687, 249.635, 256.813, 256.621, 249.805, 259.36, 254.989, 255.898, 250.662, 258.971, 249.884, 246.028, 259.486, 251.708, 253.682, 261.576]}, ENERGY=[[56.94, 36.109], [56.8, 40.788], [72.4, 42.761], [30.86, 21.128], [92.71, 46.406], [44.11, 30.267], [35.79, 22.604], [83.29, 41.746], [34.53, 26.871], [17.54, 19.26], [45.8, 26.181], [25.08, 22.864], [26.08, 21.472], [68.63, 40.212], [76.37, 52.349], [75.51, 41.8], [40.67, 30.641], [66.56, 41.724], [66.13, 38.844], [32.9, 20.617], [58.15, 30.138], [19.82, 20.631], [65.53, 30.189], [78.36, 43.65], [27.66, 27.711], [17.3, 13.591], [86.6, 41.062], [37.51, 21.723], [83.64, 45.918], [50.35, 33.387], [21.14, 16.008], [86.9, 46.501], [57.25, 29.92], [48.37, 26.502], [81.44, 43.061], [42.69, 17.332], [62.18, 32.293], [88.73, 49.757], [20.68, 22.873], [51.8, 36.839]];
+const NS="http://www.w3.org/2000/svg", $=id=>document.getElementById(id);
+function el(p,tag,a={},txt){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
+function svg(host,w,h,label){const h_=typeof host==="string"?$(host):host;h_.innerHTML="";return el(h_,"svg",{viewBox:`0 0 ${w} ${h}`,role:"img","aria-label":label})}
+const lin=(d0,d1,r0,r1)=>v=>r0+(v-d0)/(d1-d0)*(r1-r0);
+const tip=(e,t)=>{e.setAttribute("data-tip",t);return e};
+const T=(s,x,y,t,anchor="middle",cls="")=>el(s,"text",{x,y,"text-anchor":anchor,class:cls},t);
+const L=(s,x1,y1,x2,y2,c="var(--axis)",w=1,dash="")=>el(s,"line",{x1,y1,x2,y2,stroke:c,"stroke-width":w,"stroke-dasharray":dash});
+function xaxis(s,x,y,ticks,fmt=v=>v){L(s,x(ticks[0]),y,x(ticks[ticks.length-1]),y);ticks.forEach(t=>{L(s,x(t),y,x(t),y+4);T(s,x(t),y+17,fmt(t))})}
+function yaxis(s,y,x0,x1,ticks,fmt=v=>v){ticks.forEach(t=>{L(s,x0,y(t),x1,y(t),"var(--line)");T(s,x0-6,y(t)+4,fmt(t),"end")})}
+const path=pts=>"M"+pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L");
+const range=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+const npdf=(x,m=0,s=1)=>Math.exp(-((x-m)**2)/(2*s*s))/(s*Math.sqrt(2*Math.PI));
+function Phi(z){const t=1/(1+0.2316419*Math.abs(z));const p=npdf(z)*t*(0.31938153+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>0?1-p:p}
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const gauss=r=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r());
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1))};
+const quant=(a,q)=>{const b=[...a].sort((x,y)=>x-y),h=(b.length-1)*q,i=Math.floor(h);return b[i]+(h-i)*((b[i+1]??b[i])-b[i])};
+function area(s,x,y,f,a,b,fill,op=.35){if(b<=a)return;const p=range(a,b,80).map(v=>[x(v),y(f(v))]);el(s,"path",{d:path([[x(a),y(0)],...p,[x(b),y(0)]])+"Z",fill,"fill-opacity":op})}
+function curve(s,x,y,f,a,b,c){el(s,"path",{d:path(range(a,b,200).map(v=>[x(v),y(f(v))])),fill:"none",stroke:c,"stroke-width":2})}
+
+/* A1 histogram + boxplots */
+(()=>{const all=PLATES.A.concat(PLATES.B),lo=Math.floor(Math.min(...all)/2)*2,hi=Math.ceil(Math.max(...all)/2)*2,n=(hi-lo)/2,c=Array(n).fill(0);
+all.forEach(v=>c[Math.min(n-1,Math.floor((v-lo)/2))]++);
+const W=720,x=lin(lo,hi,50,700),ym=Math.ceil(Math.max(...c)/10)*10,y=lin(0,ym,180,16);
+const s=svg("hist",W,200,"Histogram of plate thickness, centred near the 250 micrometre target");
+yaxis(s,y,50,700,range(0,ym,ym/10));
+c.forEach((v,i)=>{if(v)tip(el(s,"rect",{x:x(lo+2*i)+1,y:y(v),width:x(lo+2)-x(lo)-2,height:180-y(v),rx:3,fill:"var(--s1)"}),`${lo+2*i} to ${lo+2*i+2} µm: ${v} plates`)});
+const ticks=[];for(let t=Math.ceil(lo/5)*5;t<=hi;t+=5)ticks.push(t);
+L(s,50,180,700,180);ticks.forEach(t=>T(s,x(t),196,t));L(s,x(250),10,x(250),180,"var(--ink)",1.5,"5 4");T(s,x(250)+5,18,"target 250","start","k");
+const b=svg("box",W,150,"Side by side boxplots for production lines A and B; line B is more spread out");
+[["A","var(--s1)",35],["B","var(--s2)",95]].forEach(([k,col,cy])=>{const a=PLATES[k],q1=quant(a,.25),q2=quant(a,.5),q3=quant(a,.75),f=1.5*(q3-q1),ins=a.filter(v=>v>=q1-f&&v<=q3+f),mn=Math.min(...ins),mx=Math.max(...ins);
+T(b,40,cy+4,"Line "+k,"end","k");L(b,x(mn),cy,x(mx),cy,col,2);L(b,x(mn),cy-10,x(mn),cy+10,col,2);L(b,x(mx),cy-10,x(mx),cy+10,col,2);
+tip(el(b,"rect",{x:x(q1),y:cy-18,width:x(q3)-x(q1),height:36,rx:4,fill:"var(--surface)",stroke:col,"stroke-width":2}),`Line ${k}: Q1 ${q1.toFixed(2)}, median ${q2.toFixed(2)}, Q3 ${q3.toFixed(2)}, s ${sd(a).toFixed(2)}`);
+L(b,x(q2),cy-18,x(q2),cy+18,col,3);
+a.filter(v=>v<q1-f||v>q3+f).forEach(v=>tip(el(b,"circle",{cx:x(v),cy,r:4.5,fill:col}),`Potential outlier: ${v}`));
+T(b,x(q2),cy+32,`median ${q2.toFixed(2)}, s ${sd(a).toFixed(2)}`,"middle","k")});
+xaxis(b,x,132,ticks)})();
+
+/* Bayes tree */
+(()=>{const s=svg("bayes",460,250,"Tree: of one million people 100 are sick and 99 test positive; of 999900 healthy people 19998 test positive");
+const box=(x,y,w,a,b,c="var(--axis)")=>{el(s,"rect",{x,y,width:w,height:42,rx:6,fill:"var(--surface)",stroke:c,"stroke-width":1.5});T(s,x+w/2,y+18,a,"middle","k");T(s,x+w/2,y+34,b)};
+[[230,50,115,92],[230,50,345,92],[115,134,58,176],[115,134,172,176],[345,134,288,176],[345,134,402,176]].forEach(p=>L(s,...p));
+box(155,8,150,"1,000,000","people");box(50,92,130,"100","sick (0.01%)");box(280,92,130,"999,900","healthy");
+box(5,176,106,"99","test positive","var(--s2)");box(119,176,106,"1","test negative");box(235,176,106,"19,998","test positive","var(--s2)");box(349,176,106,"979,902","test negative");
+T(s,230,242,"P(sick | positive) = 99 / (99 + 19,998) = 0.49%","middle","k")})();
+
+/* Venn */
+(()=>{const s=svg("venn",460,160,"Left: two circles that do not overlap are mutually exclusive. Right: in a unit square, independent events cut the area proportionally");
+[[65,"A","var(--s1)"],[160,"B","var(--s2)"]].forEach(([cx,k,c])=>{el(s,"circle",{cx,cy:68,r:42,fill:c,"fill-opacity":.3,stroke:c,"stroke-width":2});T(s,cx,73,k,"middle","k")});
+T(s,112,138,"Exclusive: P(A∩B) = 0","middle","k");T(s,112,155,"if A happens, B cannot");
+el(s,"rect",{x:290,y:12,width:130,height:110,fill:"none",stroke:"var(--axis)"});el(s,"rect",{x:290,y:12,width:60,height:110,fill:"var(--s1)","fill-opacity":.3});el(s,"rect",{x:290,y:77,width:130,height:45,fill:"var(--s2)","fill-opacity":.3});
+T(s,320,32,"A","middle","k");T(s,400,105,"B","middle","k");T(s,355,138,"Independent: P(A∩B) = P(A)·P(B)","middle","k");T(s,355,155,"knowing A leaves P(B) unchanged")})();
+
+/* discrete bars */
+function pmf(id,vals,label){const s=svg(id,460,200,label),x=lin(0,vals.length,40,455),y=lin(0,.3,170,12);yaxis(s,y,40,455,[0,.1,.2,.3]);
+vals.forEach((p,k)=>{tip(el(s,"rect",{x:x(k)+6,y:y(p),width:x(1)-x(0)-12,height:170-y(p),rx:4,fill:"var(--s1)"}),`P(X = ${k}) = ${p.toFixed(4)}`);T(s,x(k+.5),187,k)});L(s,40,170,455,170)}
+const choose=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r*=(n-k+i)/i;return r},fact=k=>k<2?1:k*fact(k-1);
+pmf("binom",[...Array(9).keys()].map(k=>choose(50,k)*.04**k*.96**(50-k)),"Binomial probabilities for 0 to 8 successes, highest at 1 and 2");
+pmf("pois",[...Array(9).keys()].map(k=>Math.exp(-2)*2**k/fact(k)),"Poisson probabilities for 0 to 8 events, highest at 1 and 2");
+
+/* continuous */
+(()=>{const s=svg("normal",460,200,"Normal curve with mean 110 and the area above 140 shaded"),x=lin(65,155,10,450),y=lin(0,.029,165,8),f=v=>npdf(v,110,15);
+area(s,x,y,f,80,140,"var(--s1)",.1);area(s,x,y,f,95,125,"var(--s1)",.2);area(s,x,y,f,140,155,"var(--s2)",.9);curve(s,x,y,f,65,155,"var(--s1)");
+xaxis(s,x,165,[65,80,95,110,125,140,155]);T(s,x(110),120,"68%","middle","k");T(s,x(87),152,"95%","middle","k");T(s,x(146),130,"2.3%","middle","k");T(s,230,197,"ms")})();
+function dens(id,f,xm,ym,a,b,xt,label,note){const s=svg(id,460,200,label),x=lin(0,xm,40,450),y=lin(0,ym,165,12);area(s,x,y,f,a,b,"var(--s2)",.5);curve(s,x,y,f,0,xm,"var(--s1)");xaxis(s,x,165,xt);T(s,x(note[0]),y(note[1]),note[2],"start","k")}
+dens("expo",t=>.2*Math.exp(-.2*t),20,.21,8,20,[0,4,8,12,16,20],"Exponential density with the area beyond 8 hours shaded",[9,.07,"P(T > 8) = 0.202"]);
+dens("unif",t=>t<=12?1/12:0,12,.12,0,3,[0,3,6,9,12],"Flat uniform density from 0 to 12 with the first 3 seconds shaded",[4,.1,"area of shade = 3/12"]);
+
+/* QQ */
+(()=>{const s=svg("qq",460,200,"Two QQ plots: normal data follow a straight line, skewed data curve away");
+const q=p=>{let a=-6,b=6;for(let i=0;i<50;i++){const m=(a+b)/2;Phi(m)<p?a=m:b=m}return a};
+[[10,"normal: straight",r=>gauss(r)],[240,"right skew: curve",r=>-Math.log(1-r())]].forEach(([x0,t,g],j)=>{const r=rng(7+j),d=Array.from({length:60},()=>g(r)).sort((a,b)=>a-b),z=d.map((_,i)=>q((i+.5)/60)),x=lin(-2.6,2.6,x0+8,x0+202),y=lin(Math.min(...d)-.2,Math.max(...d)+.2,160,10),m=mean(d),k=sd(d);
+el(s,"rect",{x:x0,y:5,width:210,height:160,fill:"none",stroke:"var(--line)"});L(s,x(-2.4),y(Math.max(m-2.4*k,Math.min(...d)-.2)),x(2.4),y(Math.min(m+2.4*k,Math.max(...d)+.2)),"var(--ink)",1,"4 3");
+z.forEach((v,i)=>el(s,"circle",{cx:x(v),cy:y(d[i]),r:3,fill:"var(--s1)"}));T(s,x0+105,185,t,"middle","k")})})();
+
+/* CLT */
+[1,5,20,80].forEach(n=>{const d=document.createElement("div");$("clt").appendChild(d);const r=rng(2026+n),B=45,w=4,c=Array(B).fill(0),m=[];
+for(let i=0;i<20000;i++){let t=0;for(let j=0;j<n;j++)t+=-60*Math.log(1-r());const v=t/n;m.push(v);if(v<180)c[Math.floor(v/w)]++}
+const h=c.map(v=>v/(20000*w)),se=60/Math.sqrt(n),ym=Math.max(...h,npdf(60,60,se))*1.08,x=lin(0,180,8,252),y=lin(0,ym,140,20);
+const s=svg(d,260,175,`Distribution of sample means for n = ${n}`);
+h.forEach((v,i)=>tip(el(s,"rect",{x:x(i*w)+.5,y:y(v),width:x(w)-x(0)-1,height:140-y(v),fill:"var(--s1)","fill-opacity":.75}),`${i*w} to ${(i+1)*w} min: ${(c[i]/200).toFixed(1)}% of means`));
+curve(s,x,y,v=>npdf(v,60,se),0,180,"var(--s2)");xaxis(s,x,140,[0,60,120,180]);T(s,252,18,`n = ${n}`,"end","k");T(s,130,173,`SE: theory ${se.toFixed(1)}, simulated ${sd(m).toFixed(1)}`)});
+
+/* CI coverage */
+let seed=11;
+function ci(){const r=rng(seed),s=svg("ci",720,250,"Forty confidence intervals around the true mean of 50; those that miss are highlighted"),x=lin(0,40,40,710),y=lin(40,60,215,10);let hit=0;
+yaxis(s,y,40,710,[40,45,50,55,60]);L(s,40,y(50),710,y(50),"var(--ink)",1.5);
+for(let i=0;i<40;i++){const a=Array.from({length:25},()=>50+10*gauss(r)),m=mean(a),e=2.064*sd(a)/5,ok=m-e<=50&&m+e>=50;hit+=ok;const c=ok?"var(--s1)":"var(--s2)",px=x(i+.5),g=el(s,"g");
+L(g,px,y(m-e),px,y(m+e),c,ok?2:4);el(g,"circle",{cx:px,cy:y(m),r:ok?3:5,fill:c});el(g,"rect",{x:px-8,y:y(m+e),width:16,height:y(m-e)-y(m+e),fill:"transparent"});tip(g,`Sample ${i+1}: [${(m-e).toFixed(1)}, ${(m+e).toFixed(1)}] ${ok?"covers 50":"misses 50"}`);if(!ok)T(s,px,236,"miss","middle","k")}
+$("cov").textContent=`${hit} of 40 cover the true mean, ${40-hit} miss`}
+$("redraw").onclick=()=>{seed++;ci()};ci();
+
+/* p-value */
+function pv(){const z=+$("z").value,p=2*(1-Phi(z)),s=svg("pval",460,190,"Standard normal curve with both tails beyond the observed value shaded"),x=lin(-4,4,10,450),y=lin(0,.42,160,8);
+area(s,x,y,npdf,-4,-z,"var(--s2)",.85);area(s,x,y,npdf,z,4,"var(--s2)",.85);curve(s,x,y,npdf,-4,4,"var(--s1)");xaxis(s,x,160,[-4,-3,-2,-1,0,1,2,3,4]);
+[-1.96,1.96].forEach(c=>L(s,x(c),40,x(c),160,"var(--ink)",1,"4 3"));T(s,x(1.96)+4,38,"±1.96 (α = 0.05)","start");T(s,230,188,"z");
+$("pout").textContent=`${z.toFixed(2)} → p = ${p<.0005?"<0.001":p.toFixed(3)}, ${p<=.05?"reject":"fail to reject"}`}
+$("z").oninput=pv;pv();
+function pw(){const d=+$("d").value,pow=1-Phi(1.96-d)+Phi(-1.96-d),s=svg("power",460,190,"Two overlapping normal curves showing type one error, type two error and power"),x=lin(-4,8,10,450),y=lin(0,.44,160,8),h1=v=>npdf(v,d);
+area(s,x,y,h1,-1.96,1.96,"var(--s2)",.3);area(s,x,y,h1,1.96,8,"var(--s3)",.45);area(s,x,y,npdf,1.96,4,"var(--s1)",.8);area(s,x,y,npdf,-4,-1.96,"var(--s1)",.8);
+curve(s,x,y,npdf,-4,8,"var(--s1)");curve(s,x,y,h1,-4,8,"var(--s2)");L(s,x(1.96),12,x(1.96),160,"var(--ink)",1,"4 3");L(s,x(-1.96),12,x(-1.96),160,"var(--ink)",1,"4 3");
+xaxis(s,x,160,[-4,-2,0,2,4,6,8]);T(s,x(1.96)-6,16,"← keep H0","end","k");T(s,x(1.96)+6,16,"reject →","start","k");T(s,230,188,`β (miss) = ${(1-pow).toFixed(2)}     power (green) = ${pow.toFixed(2)}`,"middle","k");
+$("powout").textContent=`${d.toFixed(2)} → power ${(pow*100).toFixed(0)}%`}
+$("d").oninput=pw;pw();
+
+/* paired */
+(()=>{const a=[18.4,19.1,20.3,21,21.7,22.4,23.1,24,25.2,26.1,27.3,28],b=[17.6,18,19.9,19.5,20.8,20.7,22.1,22.1,23.9,23.9,25.5,25.6];
+const s=svg("paired",720,260,"Every one of twelve heat pumps used less energy with the proposed algorithm"),y=lin(16,29,235,12);yaxis(s,y,40,710,[16,19,22,25,28]);
+a.forEach((v,i)=>{L(s,170,y(v),430,y(b[i]),"var(--axis)",1.5);tip(el(s,"circle",{cx:170,cy:y(v),r:5,fill:"var(--s1)"}),`Pump ${i+1} current: ${v} kWh`);tip(el(s,"circle",{cx:430,cy:y(b[i]),r:5,fill:"var(--s2)"}),`Pump ${i+1} proposed: ${b[i]} kWh (saves ${(v-b[i]).toFixed(1)})`)});
+T(s,170,255,"Current","middle","k");T(s,430,255,"Proposed","middle","k");
+const d=a.map((v,i)=>v-b[i]),yd=lin(0,3,235,12);T(s,610,255,"Differences D","middle","k");L(s,520,yd(1),700,yd(1),"var(--ink)",1.5,"5 4");T(s,700,yd(1)+15,"required 1.0","end");
+d.forEach((v,i)=>tip(el(s,"circle",{cx:538+(i%6)*15,cy:yd(v),r:5,fill:"var(--s3)"}),`Pump ${i+1}: D = ${v.toFixed(1)}`));[0,1,2,3].forEach(t=>T(s,516,yd(t)+4,t,"end"))})();
+
+/* ANOVA */
+(()=>{const g={A:[8,9,7,10],B:[12,11,13,12],C:[9,10,8,9]},s=svg("anova",460,210,"Supplier B has higher impurity values than A and C"),y=lin(6,14,185,10),gm=118/12;yaxis(s,y,30,450,[6,8,10,12,14]);
+L(s,30,y(gm),450,y(gm),"var(--ink)",1,"5 4");T(s,230,y(gm)-5,"grand mean 9.83");
+Object.entries(g).forEach(([k,a],i)=>{const cx=90+i*140,m=mean(a);a.forEach((v,j)=>tip(el(s,"circle",{cx:cx-24+j*16,cy:y(v),r:5,fill:"var(--s1)"}),`Supplier ${k}: ${v} mg/kg`));L(s,cx-38,y(m),cx+38,y(m),"var(--s2)",3);T(s,cx,204,`${k}: mean ${m.toFixed(1)}`,"middle","k")})})();
+(()=>{const s=svg("tukey",460,170,"Intervals for B minus A and C minus B exclude zero; C minus A includes zero"),x=lin(-6,6,90,450);
+[["B − A",3.5,1.53,5.47,.002],["C − A",.5,-1.47,2.47,.7655],["C − B",-3,-4.97,-1.03,.0055]].forEach((r,i)=>{const cy=28+i*40,c=(r[2]>0||r[3]<0)?"var(--s2)":"var(--s1)",g=el(s,"g");L(g,x(r[2]),cy,x(r[3]),cy,c,4);el(g,"circle",{cx:x(r[1]),cy,r:6,fill:c});tip(g,`${r[0]}: ${r[1]} [${r[2]}, ${r[3]}], adjusted p ${r[4]}`);T(s,70,cy+4,r[0],"end","k");T(s,x(r[1]),cy-11,(r[2]>0||r[3]<0)?"differs":"not distinguished","middle","k")});
+L(s,x(0),5,x(0),135,"var(--ink)",1.5,"5 4");xaxis(s,x,135,[-6,-4,-2,0,2,4,6]);T(s,270,168,"difference in means (mg/kg)")})();
+
+/* regression */
+(()=>{const X=ENERGY.map(p=>p[0]),Y=ENERGY.map(p=>p[1]),n=X.length,xb=mean(X),yb=mean(Y),sxx=X.reduce((s,v)=>s+(v-xb)**2,0),sxy=X.reduce((s,v,i)=>s+(v-xb)*(Y[i]-yb),0),b1=sxy/sxx,b0=yb-b1*xb,sse=X.reduce((s,v,i)=>s+(Y[i]-b0-b1*v)**2,0),sst=Y.reduce((s,v)=>s+(v-yb)**2,0),se=Math.sqrt(sse/(n-2)),R2=1-sse/sst;
+const s=svg("reg",720,320,"Scatterplot of energy use against processor load with fitted line, confidence band and wider prediction band"),x=lin(15,95,45,710),y=lin(0,65,285,8),f=v=>b0+b1*v,h=(v,k)=>2.024*se*Math.sqrt(k+1/n+(v-xb)**2/sxx);
+yaxis(s,y,45,710,[0,10,20,30,40,50,60]);const xs=range(Math.min(...X),Math.max(...X),60);
+[[1,"var(--s2)",.14],[0,"var(--s3)",.45]].forEach(([k,c,o])=>el(s,"path",{d:path(xs.map(v=>[x(v),y(f(v)+h(v,k))]).concat(xs.slice().reverse().map(v=>[x(v),y(f(v)-h(v,k))])))+"Z",fill:c,"fill-opacity":o,stroke:c,"stroke-width":1}));
+curve(s,x,y,f,xs[0],xs[60],"var(--s1)");ENERGY.forEach(p=>tip(el(s,"circle",{cx:x(p[0]),cy:y(p[1]),r:4.5,fill:"var(--s1)",stroke:"var(--surface)","stroke-width":1.5}),`load ${p[0]}%, energy ${p[1]} kWh, residual ${(p[1]-f(p[0])).toFixed(1)}`));
+xaxis(s,x,285,[20,30,40,50,60,70,80,90]);T(s,380,318,"CPU load (%)");T(s,45,6,"energy (kWh)","start");
+const at=70;$("regtake").innerHTML=`Fit: ŷ = ${b0.toFixed(2)} + ${b1.toFixed(3)}·load, R² = ${R2.toFixed(3)}, s = ${se.toFixed(2)} kWh. At 70% load the mean is ${(f(at)-h(at,0)).toFixed(1)} to ${(f(at)+h(at,0)).toFixed(1)} kWh, but one new run is ${(f(at)-h(at,1)).toFixed(1)} to ${(f(at)+h(at,1)).toFixed(1)} kWh. The slope is the change in <i>mean</i> energy per percentage point of load.`})();
+[["Good: random band",(u,r)=>gauss(r)],["Curve: line is wrong",(u,r)=>9*(u-.5)**2-.8+gauss(r)*.3],["Funnel: unequal spread",(u,r)=>gauss(r)*(.1+2*u)],["Drift over run order",(u,r)=>3.5*(u-.5)+gauss(r)*.4]].forEach(([t,g],i)=>{const d=document.createElement("div");$("resid").appendChild(d);const s=svg(d,230,140,t),r=rng(40+i);L(s,5,60,225,60,"var(--ink)",1,"4 3");
+for(let k=0;k<50;k++){const u=k/49,v=Math.max(-2.8,Math.min(2.8,g(u,r)));el(s,"circle",{cx:12+u*205,cy:60-v*20,r:3,fill:"var(--s1)"})}T(s,115,136,t,"middle","k")});
+
+/* goodness of fit */
+(()=>{const r=[["Alignment",212,180],["Contamination",96,120],["Solder",58,60],["Other",34,40]],s=svg("gof",460,230,"Observed and expected defect counts; alignment above expected, contamination below"),y=lin(0,240,190,10);yaxis(s,y,35,455,[0,60,120,180,240]);
+r.forEach((d,i)=>{const x0=55+i*102;[[d[1],"var(--s1)","observed",0],[d[2],"var(--s2)","expected",36]].forEach(b=>{tip(el(s,"rect",{x:x0+b[3],y:y(b[0]),width:34,height:190-y(b[0]),rx:4,fill:b[1]}),`${d[0]} ${b[2]}: ${b[0]}`);T(s,x0+b[3]+17,y(b[0])-5,b[0],"middle","k")});T(s,x0+35,207,d[0],"middle","k");T(s,x0+35,224,"adds "+((d[1]-d[2])**2/d[2]).toFixed(2))})})();
+
+/* heatmap */
+(()=>{const O=[[25,40,15,40],[40,25,15,40],[55,10,10,45]],R=O.map(r=>r.reduce((a,b)=>a+b)),C=O[0].map((_,j)=>O.reduce((a,r)=>a+r[j],0)),N=360,s=svg("heat",460,200,"Line 1 has fewer alignment and more contamination defects than expected; line 3 the opposite");
+["Alignment","Contam.","Solder","Other"].forEach((c,j)=>T(s,100+j*92,14,c,"middle","k"));
+O.forEach((r,i)=>{T(s,42,52+i*56,"L"+(i+1),"end","k");r.forEach((o,j)=>{const E=R[i]*C[j]/N,d=(o-E)/Math.sqrt(E*(1-R[i]/N)*(1-C[j]/N)),k=Math.min(1,Math.abs(d)/5.5),g=el(s,"g");
+el(g,"rect",{x:56+j*92,y:22+i*56,width:88,height:52,rx:5,fill:"var(--line)"});el(g,"rect",{x:56+j*92,y:22+i*56,width:88,height:52,rx:5,fill:d>0?"#dc3c3d":"#257de0","fill-opacity":k*.65});
+T(g,100+j*92,46+i*56,(d>0?"+":"")+d.toFixed(1),"middle","k");T(g,100+j*92,63+i*56,`${o} vs ${E.toFixed(1)}`,"middle","k");tip(g,`L${i+1}: observed ${o}, expected ${E.toFixed(1)}, adjusted residual ${d.toFixed(2)}`)})});T(s,240,198,"adjusted residual, then observed vs expected count")})();
+
+const box=$("tip");
+function show(e){const t=e.target.closest&&e.target.closest("[data-tip]");if(!t){box.style.display="none";return}box.textContent=t.getAttribute("data-tip");box.style.display="block";box.style.left=Math.max(8,Math.min(e.clientX+12,innerWidth-box.offsetWidth-8))+"px";box.style.top=(e.clientY+14)+"px"}
+document.addEventListener("pointermove",show);document.addEventListener("pointerdown",show);addEventListener("scroll",()=>box.style.display="none",{passive:true});
+</script>
+</body>
+</html>
